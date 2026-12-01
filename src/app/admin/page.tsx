@@ -1,13 +1,17 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   Check,
   Database,
   Edit3,
+  Eye,
+  EyeOff,
   Image as ImageIcon,
+  Lock,
+  LogOut,
   Package,
   Plus,
   ShoppingBag,
@@ -72,6 +76,10 @@ const EMPTY_OFFER: ComboOffer = {
   is_active: true,
 };
 
+const ADMIN_USER = process.env.NEXT_PUBLIC_ADMIN_USER || "admin";
+const ADMIN_PASS = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "desert@2026";
+const AUTH_SESSION_KEY = "desert_shawarma_admin_auth_v1";
+
 export default function AdminDashboardPage() {
   const {
     products,
@@ -84,6 +92,51 @@ export default function AdminDashboardPage() {
     changeOrderStatus,
     toastMessage,
   } = useStore();
+
+  const [isAuthed, setIsAuthed] = useState(false);
+  const [loginUser, setLoginUser] = useState("");
+  const [loginPass, setLoginPass] = useState("");
+  const [showPass, setShowPass] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(AUTH_SESSION_KEY) === "true") {
+        setIsAuthed(true);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (
+      loginUser.trim().toLowerCase() === ADMIN_USER.toLowerCase() &&
+      loginPass === ADMIN_PASS
+    ) {
+      setIsAuthed(true);
+      setLoginError(null);
+      try {
+        window.sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+      } catch {
+        // ignore
+      }
+    } else {
+      setLoginError("Invalid username or password. Please try again.");
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthed(false);
+    setLoginUser("");
+    setLoginPass("");
+    try {
+      window.sessionStorage.removeItem(AUTH_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+  };
 
   const [activeTab, setActiveTab] = useState<AdminTab>("products");
   const [filterCategory, setFilterCategory] = useState<"All" | ProductCategory>(
@@ -174,6 +227,100 @@ export default function AdminDashboardPage() {
     setSyncing(false);
   };
 
+  if (!isAuthed) {
+    return (
+      <div className="min-h-screen bg-[#090909] text-[#F5EBDD] flex items-center justify-center p-5">
+        <div className="w-full max-w-md bg-[#110E0C] border border-[#D4A853]/35 p-8 sm:p-10 shadow-2xl">
+          <div className="flex flex-col items-center text-center mb-8">
+            <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#D4A853] bg-white p-0.5 mb-4 shadow-[0_0_24px_rgba(212,168,83,0.25)]">
+              <img
+                src={assetUrl("/images/logo.jpg")}
+                alt="Desert Shawarma Logo"
+                className="w-full h-full object-contain rounded-full"
+              />
+            </div>
+            <p className="text-[10px] uppercase tracking-[0.35em] text-[#D4A853]">
+              DESERT SHAWARMA · TASTE OF OASIS
+            </p>
+            <h1 className="mt-2 font-serif text-3xl text-white tracking-wide">
+              Admin Login
+            </h1>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.25em] text-[#D4A853] mb-2">
+                Username
+              </label>
+              <input
+                type="text"
+                required
+                autoComplete="username"
+                value={loginUser}
+                onChange={(e) => setLoginUser(e.target.value)}
+                placeholder="Enter admin username"
+                className="w-full bg-[#090909] border border-white/15 focus:border-[#D4A853] px-4 py-3 text-sm text-white outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.25em] text-[#D4A853] mb-2">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPass ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                  value={loginPass}
+                  onChange={(e) => setLoginPass(e.target.value)}
+                  placeholder="Enter password"
+                  className="w-full bg-[#090909] border border-white/15 focus:border-[#D4A853] pl-4 pr-11 py-3 text-sm text-white outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass((v) => !v)}
+                  aria-label="Toggle password visibility"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#F5EBDD]/55 hover:text-[#D4A853] cursor-pointer"
+                >
+                  {showPass ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {loginError && (
+              <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 px-3.5 py-2.5">
+                {loginError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4A853] to-[#F97316] hover:brightness-110 text-[#090909] py-3.5 text-xs font-bold uppercase tracking-[0.24em] transition-all cursor-pointer"
+            >
+              <Lock className="w-4 h-4" />
+              Sign In to Dashboard
+            </button>
+          </form>
+
+          <div className="mt-7 pt-5 border-t border-white/10 text-center">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F5EBDD]/60 hover:text-[#D4A853] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back to Storefront
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#090909] text-[#F5EBDD]">
       {/* Top Bar */}
@@ -224,6 +371,15 @@ export default function AdminDashboardPage() {
               className="border border-white/15 hover:border-[#D4A853] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#F5EBDD] hover:text-[#D4A853] transition-colors cursor-pointer disabled:opacity-50"
             >
               {syncing ? "Syncing..." : "Sync Supabase"}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 border border-red-500/35 hover:border-red-400 bg-red-500/10 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-red-300 hover:text-red-200 transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Logout
             </button>
           </div>
         </div>
