@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #090909;
+  --color-obsidian-soft: #12100E;
+  --color-gold: #D4A853;
+  --color-gold-light: #E8C983;
+  --color-gold-dark: #A67C2E;
+  --color-sunset: #F97316;
+  --color-sunset-deep: #EA580C;
+  --color-chocolate: #24160F;
+  --color-cream: #F5EBDD;
+  --color-white: #FFFFFF;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --obsidian: #090909;
+  --gold: #D4A853;
+  --chocolate: #24160F;
+  --cream: #F5EBDD;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #090909;
+  color: #F5EBDD;
+}
+
+body {
+  background-color: #090909;
+  color: #F5EBDD;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #D4A853;
+  color: #090909;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E221A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A853;
+}
+
+/* Editorial gold hairline divider */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.55), transparent);
+}
