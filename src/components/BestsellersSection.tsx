@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Crown, Plus } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { assetUrl } from "@/lib/assets";
 
 export default function BestsellersSection() {
   const { products, addToCart } = useStore();
@@ -46,7 +47,7 @@ export default function BestsellersSection() {
             >
               <div className="sm:col-span-5 relative aspect-[4/3] sm:aspect-auto overflow-hidden">
                 <img
-                  src={item.image_url}
+                  src={assetUrl(item.image_url)}
                   alt={item.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
                 />

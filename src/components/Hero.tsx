@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { assetUrl } from "@/lib/assets";
 
 export default function Hero() {
   const { setCartOpen, cartCount, addToCart, products } = useStore();
@@ -36,7 +37,7 @@ export default function Hero() {
         className="absolute inset-0 z-0"
       >
         <img
-          src="/images/hero-feast.jpg"
+          src={assetUrl("/images/hero-feast.jpg")}
           alt="Desert Shavarma gourmet chicken burger and authentic shawarma feast"
           className="w-full h-full object-cover object-center"
         />
@@ -55,7 +56,7 @@ export default function Hero() {
             className="inline-flex items-center gap-3 border border-[#D4A853]/40 bg-[#090909]/75 backdrop-blur-sm pl-2 pr-4 py-1.5 mb-8"
           >
             <img
-              src="/images/logo.jpg"
+              src={assetUrl("/images/logo.jpg")}
               alt="Desert Shawarma Logo"
               className="w-7 h-7 rounded-full object-contain bg-white p-0.5 border border-[#D4A853]/70"
             />

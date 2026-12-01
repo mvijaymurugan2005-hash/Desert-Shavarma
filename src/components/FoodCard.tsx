@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Flame, Plus, Sparkles, Star } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { Product } from "@/types";
+import { assetUrl } from "@/lib/assets";
 
 interface FoodCardProps {
   product: Product;
@@ -35,7 +36,7 @@ export default function FoodCard({ product, index = 0 }: FoodCardProps) {
       {/* Large Commercial Photograph */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#090909]">
         <img
-          src={product.image_url}
+          src={assetUrl(product.image_url)}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
         />

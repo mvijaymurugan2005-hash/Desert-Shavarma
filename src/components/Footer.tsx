@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Instagram, MessageCircle, ShieldCheck } from "lucide-react";
+import { assetUrl } from "@/lib/assets";
 
 const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919361542052";
@@ -17,7 +18,7 @@ export default function Footer() {
             <div className="flex items-center gap-3.5 mb-5">
               <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4A853]/75 bg-white p-0.5">
                 <img
-                  src="/images/logo.jpg"
+                  src={assetUrl("/images/logo.jpg")}
                   alt="Desert Shawarma - Taste of Oasis Logo"
                   className="w-full h-full object-contain rounded-full"
                 />

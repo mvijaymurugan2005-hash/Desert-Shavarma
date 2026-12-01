@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Award, Clock, Flame, Leaf, ShieldCheck, Sparkles } from "lucide-react";
+import { assetUrl } from "@/lib/assets";
 
 const PILLARS = [
   {
@@ -105,7 +106,7 @@ export default function WhyChooseSection() {
             >
               <div className="relative aspect-[4/5] overflow-hidden border border-[#D4A853]/30">
                 <img
-                  src="/images/craft-spit.jpg"
+                  src={assetUrl("/images/craft-spit.jpg")}
                   alt="Artisan flame-roasted shawarma craftsmanship"
                   className="w-full h-full object-cover"
                 />

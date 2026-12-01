@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { assetUrl } from "@/lib/assets";
 
 const NAV_LINKS = [
   { label: "Menu", href: "#menu" },
@@ -39,7 +40,7 @@ export default function Navbar() {
           <Link href="/" className="group flex items-center gap-3 shrink-0">
             <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-[#D4A853]/75 bg-white p-0.5 shadow-[0_0_20px_rgba(212,168,83,0.2)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#D4A853] shrink-0">
               <img
-                src="/images/logo.jpg"
+                src={assetUrl("/images/logo.jpg")}
                 alt="Desert Shawarma - Taste of Oasis Logo"
                 className="w-full h-full object-contain rounded-full"
               />
@@ -107,7 +108,7 @@ export default function Navbar() {
             <div className="flex items-center justify-between border-b border-[#D4A853]/20 pb-6">
               <div className="flex items-center gap-3">
                 <img
-                  src="/images/logo.jpg"
+                  src={assetUrl("/images/logo.jpg")}
                   alt="Desert Shawarma Logo"
                   className="w-10 h-10 rounded-full object-contain bg-white p-0.5 border border-[#D4A853]"
                 />

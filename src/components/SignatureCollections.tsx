@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ProductCategory } from "@/types";
+import { assetUrl } from "@/lib/assets";
 
 interface SignatureCollectionsProps {
   onSelectCategory: (category: ProductCategory) => void;
@@ -87,7 +88,7 @@ export default function SignatureCollections({
             >
               <div className="aspect-[3/4] w-full overflow-hidden relative">
                 <img
-                  src={col.image}
+                  src={assetUrl(col.image)}
                   alt={col.category}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />

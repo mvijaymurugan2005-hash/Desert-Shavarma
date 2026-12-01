@@ -22,6 +22,7 @@ import { useStore } from "@/context/StoreContext";
 import { seedSupabaseDatabase } from "@/lib/store";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { ComboOffer, OrderRecord, Product, ProductCategory } from "@/types";
+import { assetUrl } from "@/lib/assets";
 
 const PRESET_IMAGES = [
   "/images/burger-classic.jpg",
@@ -189,7 +190,7 @@ export default function AdminDashboardPage() {
             <span className="text-white/15">|</span>
             <div className="flex items-center gap-3">
               <img
-                src="/images/logo.jpg"
+                src={assetUrl("/images/logo.jpg")}
                 alt="Desert Shawarma Logo"
                 className="w-9 h-9 rounded-full object-contain bg-white p-0.5 border border-[#D4A853]/80"
               />
@@ -359,7 +360,7 @@ export default function AdminDashboardPage() {
                 >
                   <div className="relative aspect-[16/10] bg-[#090909]">
                     <img
-                      src={product.image_url}
+                      src={assetUrl(product.image_url)}
                       alt={product.name}
                       className="w-full h-full object-cover"
                     />
@@ -443,7 +444,7 @@ export default function AdminDashboardPage() {
               >
                 <div className="relative aspect-[16/10]">
                   <img
-                    src={offer.image_url}
+                    src={assetUrl(offer.image_url)}
                     alt={offer.title}
                     className="w-full h-full object-cover"
                   />
@@ -746,7 +747,7 @@ export default function AdminDashboardPage() {
 
               <div className="flex items-center gap-4">
                 <img
-                  src={editingProduct.image_url}
+                  src={assetUrl(editingProduct.image_url)}
                   alt="Preview"
                   className="w-20 h-16 object-cover border border-[#D4A853]/30 shrink-0"
                 />
@@ -779,7 +780,7 @@ export default function AdminDashboardPage() {
                     }`}
                   >
                     <img
-                      src={img}
+                      src={assetUrl(img)}
                       alt=""
                       className="w-full h-full object-cover"
                     />

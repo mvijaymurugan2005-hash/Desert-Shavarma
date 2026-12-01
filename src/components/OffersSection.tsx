@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Check, ShoppingBag } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { assetUrl } from "@/lib/assets";
 
 export default function OffersSection() {
   const { offers, addToCart, setCartOpen } = useStore();
@@ -42,7 +43,7 @@ export default function OffersSection() {
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
-                    src={offer.image_url}
+                    src={assetUrl(offer.image_url)}
                     alt={offer.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-106"
                   />

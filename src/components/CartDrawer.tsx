@@ -4,6 +4,7 @@ import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { assetUrl } from "@/lib/assets";
 
 export default function CartDrawer() {
   const {
@@ -92,7 +93,7 @@ export default function CartDrawer() {
                     className="flex gap-4 p-3.5 bg-[#15120F] border border-white/8"
                   >
                     <img
-                      src={item.image_url}
+                      src={assetUrl(item.image_url)}
                       alt={item.name}
                       className="w-20 h-20 object-cover shrink-0 border border-white/10"
                     />

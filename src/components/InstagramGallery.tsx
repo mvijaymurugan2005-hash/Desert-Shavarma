@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Heart, Instagram } from "lucide-react";
 import { GALLERY_IMAGES } from "@/data/seed";
+import { assetUrl } from "@/lib/assets";
 
 const INSTAGRAM_URL =
   "https://www.instagram.com/desertshawarma_tvm?knvt=NGcwbWxpcml1ODB6";
@@ -55,7 +56,7 @@ export default function InstagramGallery() {
               className="group relative aspect-square overflow-hidden bg-[#12100E] border border-white/10"
             >
               <img
-                src={img.src}
+                src={assetUrl(img.src)}
                 alt={img.caption}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
